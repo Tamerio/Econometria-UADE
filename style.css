@@ -122,7 +122,7 @@ main {
 }
 
 .file-name::before {
-  content: "\1F4C4 ";
+  content: "\1F4C4\00a0 ";
   font-size: 0.9rem;
 }
 
