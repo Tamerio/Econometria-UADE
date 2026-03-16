@@ -1,0 +1,204 @@
+/* === Econometría @UADE — Estilos === */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: #F4F6F9;
+  color: #2c3e50;
+  line-height: 1.6;
+}
+
+/* Header */
+.site-header {
+  background: #1B2A4A;
+  color: #fff;
+  text-align: center;
+  padding: 2.5rem 1rem 1rem;
+}
+
+.site-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.site-header p {
+  margin-top: 0.4rem;
+  font-size: 1rem;
+  opacity: 0.8;
+}
+
+/* Sticky nav */
+.site-nav {
+  background: #1B2A4A;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  padding: 0.6rem 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.site-nav a {
+  color: #c8d6e5;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.3rem 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.site-nav a:hover,
+.site-nav a:focus {
+  color: #fff;
+  border-bottom-color: #5b9bd5;
+}
+
+/* Main content */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+}
+
+/* Section cards */
+.section {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  padding: 1.8rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.section h2 {
+  font-size: 1.4rem;
+  color: #1B2A4A;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #e8ecf1;
+}
+
+.section h3 {
+  font-size: 1.1rem;
+  color: #3a5a8c;
+  margin-top: 1.5rem;
+  margin-bottom: 0.8rem;
+}
+
+/* File list */
+.file-list {
+  list-style: none;
+}
+
+.file-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid #f0f2f5;
+}
+
+.file-item:last-child {
+  border-bottom: none;
+}
+
+.file-name {
+  font-size: 0.95rem;
+  color: #34495e;
+  flex: 1;
+  min-width: 0;
+}
+
+.file-name::before {
+  content: "\1F4C4 ";
+  font-size: 0.9rem;
+}
+
+.file-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-shrink: 0;
+  margin-left: 1rem;
+}
+
+.file-actions a {
+  font-size: 0.85rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-ver {
+  color: #2E5FA3;
+  border: 1px solid #2E5FA3;
+}
+
+.btn-ver:hover {
+  background: #2E5FA3;
+  color: #fff;
+}
+
+.btn-descargar {
+  color: #fff;
+  background: #2E5FA3;
+  border: 1px solid #2E5FA3;
+}
+
+.btn-descargar:hover {
+  background: #1a4a8a;
+  border-color: #1a4a8a;
+}
+
+/* Footer */
+.site-footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: #8395a7;
+  font-size: 0.85rem;
+  border-top: 1px solid #e8ecf1;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .site-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .site-nav {
+    gap: 1rem;
+  }
+
+  .site-nav a {
+    font-size: 0.85rem;
+  }
+
+  .section {
+    padding: 1.2rem 1rem;
+  }
+
+  .file-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+
+  .file-actions {
+    margin-left: 0;
+  }
+}

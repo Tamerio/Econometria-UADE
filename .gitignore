@@ -1,0 +1,10 @@
+desktop.ini
+.DS_Store
+Thumbs.db
+*.aux
+*.log
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.out
+*.toc
