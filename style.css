@@ -1,204 +1,336 @@
-/* === Econometría @UADE — Estilos === */
+/* Tomás Amerio — Teaching
+   Sober academic layout. Serif typography, restrained palette. */
 
-* {
-  margin: 0;
-  padding: 0;
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  background: #F4F6F9;
-  color: #2c3e50;
-  line-height: 1.6;
+  margin: 0;
+  background: #fdfdfb;
+  color: #1a1a1a;
+  font-family: "Iowan Old Style", "Charter", "Sitka Text", Georgia, "Times New Roman", Times, serif;
+  font-size: 18px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Header */
+a {
+  color: #2e4a6b;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(46, 74, 107, 0.25);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+a:hover,
+a:focus {
+  color: #1a2e44;
+  border-bottom-color: #1a2e44;
+}
+
+/* Layout */
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+}
+
+/* Site header (compact, text-only) */
 .site-header {
-  background: #1B2A4A;
-  color: #fff;
-  text-align: center;
-  padding: 2.5rem 1rem 1rem;
+  margin-bottom: 2.5rem;
 }
 
 .site-header h1 {
-  font-size: 2rem;
-  font-weight: 700;
-  letter-spacing: 0.5px;
+  margin: 0;
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
 }
 
-.site-header p {
-  margin-top: 0.4rem;
-  font-size: 1rem;
-  opacity: 0.8;
+.site-header .tagline {
+  margin: 0.2rem 0 0;
+  font-style: italic;
+  color: #555;
+  font-size: 1.05rem;
 }
 
-/* Sticky nav */
+/* Navigation */
 .site-nav {
-  background: #1B2A4A;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-  padding: 0.6rem 1rem;
+  margin: 1.2rem 0 2.5rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid #d8d4cc;
+  border-bottom: 1px solid #d8d4cc;
+  font-size: 0.95rem;
+}
+
+.site-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
-  justify-content: center;
-  gap: 2rem;
+  flex-wrap: wrap;
+  gap: 1.5rem;
 }
 
 .site-nav a {
-  color: #c8d6e5;
-  text-decoration: none;
-  font-size: 0.95rem;
-  font-weight: 500;
-  padding: 0.3rem 0;
-  border-bottom: 2px solid transparent;
-  transition: color 0.2s, border-color 0.2s;
+  border-bottom: none;
+  color: #1a1a1a;
 }
 
 .site-nav a:hover,
-.site-nav a:focus {
-  color: #fff;
-  border-bottom-color: #5b9bd5;
+.site-nav a:focus,
+.site-nav a[aria-current="page"] {
+  color: #6b1f1f;
 }
 
-/* Main content */
-main {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 2rem 1rem 4rem;
+/* Sections and headings */
+section {
+  margin-bottom: 2.5rem;
 }
 
-/* Section cards */
-.section {
-  background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
-  padding: 1.8rem 2rem;
-  margin-bottom: 2rem;
+h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 0 0 0.9rem;
+  color: #1a1a1a;
+  letter-spacing: 0.01em;
 }
 
-.section h2 {
-  font-size: 1.4rem;
-  color: #1B2A4A;
-  margin-bottom: 1rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 2px solid #e8ecf1;
-}
-
-.section h3 {
+h3 {
   font-size: 1.1rem;
-  color: #3a5a8c;
-  margin-top: 1.5rem;
-  margin-bottom: 0.8rem;
+  font-weight: 600;
+  margin: 1.6rem 0 0.6rem;
+  color: #333;
 }
 
-/* File list */
-.file-list {
+p {
+  margin: 0 0 1rem;
+}
+
+.lede {
+  font-size: 1.05rem;
+  color: #333;
+}
+
+/* Homepage quote */
+.epigraph {
+  margin: 2.5rem 0;
+  padding: 0.4rem 0 0.4rem 1.2rem;
+  border-left: 2px solid #c4bfb5;
+  font-style: italic;
+  color: #333;
+}
+
+.epigraph p {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.epigraph cite {
+  display: block;
+  margin-top: 0.35rem;
+  font-style: normal;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.epigraph cite::before {
+  content: "— ";
+}
+
+/* Material lists (slides, notes, etc.) */
+.materials {
   list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.file-item {
+.materials li {
+  padding: 0.45rem 0;
+  border-bottom: 1px solid #ece8df;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.65rem 0;
-  border-bottom: 1px solid #f0f2f5;
+  align-items: baseline;
+  gap: 0.8rem;
 }
 
-.file-item:last-child {
+.materials li:last-child {
   border-bottom: none;
 }
 
-.file-name {
-  font-size: 0.95rem;
-  color: #34495e;
+.materials .num {
+  color: #888;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  min-width: 1.6rem;
+}
+
+.materials .title {
   flex: 1;
   min-width: 0;
 }
 
-.file-name::before {
-  content: "\1F4C4\00a0 ";
-  font-size: 0.9rem;
-}
-
-.file-actions {
-  display: flex;
-  gap: 0.6rem;
-  flex-shrink: 0;
-  margin-left: 1rem;
-}
-
-.file-actions a {
+.materials .actions {
   font-size: 0.85rem;
-  padding: 0.3rem 0.8rem;
-  border-radius: 4px;
-  text-decoration: none;
-  font-weight: 500;
-  transition: background 0.2s, color 0.2s;
+  color: #888;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
-.btn-ver {
-  color: #2E5FA3;
-  border: 1px solid #2E5FA3;
+.materials .actions a {
+  color: #2e4a6b;
 }
 
-.btn-ver:hover {
-  background: #2E5FA3;
-  color: #fff;
+.materials .actions .sep {
+  margin: 0 0.35rem;
+  color: #bbb;
 }
 
-.btn-descargar {
-  color: #fff;
-  background: #2E5FA3;
-  border: 1px solid #2E5FA3;
+/* Section-index links on the homepage */
+.index-list {
+  list-style: none;
+  margin: 1.5rem 0;
+  padding: 0;
 }
 
-.btn-descargar:hover {
-  background: #1a4a8a;
-  border-color: #1a4a8a;
+.index-list li {
+  margin: 0.6rem 0;
+  font-size: 1.05rem;
+}
+
+.index-list .summary {
+  display: block;
+  font-size: 0.9rem;
+  color: #666;
+  margin-top: 0.1rem;
+}
+
+/* Course list (Teaching landing) */
+.course-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.course-list li {
+  padding: 1rem 0;
+  border-bottom: 1px solid #ece8df;
+}
+
+.course-list li:last-child {
+  border-bottom: none;
+}
+
+.course-list .course-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.course-list .course-meta {
+  display: block;
+  font-size: 0.9rem;
+  color: #666;
+  margin-top: 0.15rem;
+}
+
+/* Roadmap */
+.roadmap {
+  list-style: none;
+  counter-reset: step;
+  margin: 0;
+  padding: 0;
+}
+
+.roadmap li {
+  counter-increment: step;
+  padding: 0.35rem 0 0.35rem 2.2rem;
+  position: relative;
+  color: #333;
+}
+
+.roadmap li::before {
+  content: counter(step) ".";
+  position: absolute;
+  left: 0;
+  width: 1.8rem;
+  text-align: right;
+  color: #888;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Readings list */
+.readings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.readings li {
+  padding: 0.4rem 0;
+  color: #333;
+}
+
+.readings .placeholder {
+  color: #999;
+  font-style: italic;
+}
+
+/* Back link */
+.back {
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
 }
 
 /* Footer */
 .site-footer {
-  text-align: center;
-  padding: 2rem 1rem;
-  color: #8395a7;
+  margin-top: 4rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid #d8d4cc;
   font-size: 0.85rem;
-  border-top: 1px solid #e8ecf1;
-  max-width: 900px;
-  margin: 0 auto;
+  color: #888;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.site-footer a {
+  color: #888;
+  border-bottom-color: rgba(136, 136, 136, 0.3);
 }
 
 /* Responsive */
-@media (max-width: 768px) {
-  .site-header h1 {
-    font-size: 1.5rem;
+@media (max-width: 600px) {
+  body {
+    font-size: 17px;
   }
 
-  .site-nav {
+  .wrap {
+    padding: 2rem 1.1rem 3rem;
+  }
+
+  .site-header h1 {
+    font-size: 1.55rem;
+  }
+
+  .site-nav ul {
     gap: 1rem;
   }
 
-  .site-nav a {
+  .materials li {
+    flex-wrap: wrap;
+  }
+
+  .materials .actions {
+    width: 100%;
+    padding-left: 2.4rem;
     font-size: 0.85rem;
-  }
-
-  .section {
-    padding: 1.2rem 1rem;
-  }
-
-  .file-item {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.4rem;
-  }
-
-  .file-actions {
-    margin-left: 0;
   }
 }
